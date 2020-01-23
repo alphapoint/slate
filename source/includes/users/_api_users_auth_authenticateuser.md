@@ -29,7 +29,7 @@ Authenticates a user for the current websocket session.
 
 | Key       | Value                                                        |
 | --------- | ------------------------------------------------------------ |
-| Username  | **string.** The user's assigned user name.                    |
+| Username  | **string.** The user's assigned user name.                   |
 | Password  | **string.** The user's assigned password.                    |
 
 or
@@ -42,9 +42,11 @@ or
 | Nonce     | **string.** Any arbitrary number or random string used with the APIKey to generate a signature.                                             |
 
 ###Response
+>Authenticated response
+
 ```json
 {
-  "authenticated": false,
+  "authenticated": true,
   "user":
   { "userId": 0,
     "userName": "",
@@ -62,11 +64,21 @@ or
 }
 
 ```
+>False authenticated response
+
+```json
+{
+  "authenticated": false,
+  "locked": false,
+  "errormsg": "Invalid username or password"
+}
+
+```
 
 | Key           | Value                                                        |
 | ------------- | ------------------------------------------------------------ |
-| authenticated | **Boolean.** *True* if the user is authenticated; *false* otherwise. 
-| user          | JSON user object (below)                                     |                                                 |
+| authenticated | **Boolean.** *True* if the user is authenticated; *false* otherwise. |
+| user          | JSON user object (below)                                     | 
 | locked        | **Boolean.** *True* if this affiliated user is currently locked; *false* otherwise. A user may be locked by trying to log in too many times in rapid succession. He must be *unlocked* by an admin.     |
 | requires2FA   | **Boolean.** *True* if the user must use two-factor authentication; *false* otherwise.                                               |
 | twoFAType     | **string.** Returns the type of 2FA this user requires. For example, "Google." |
